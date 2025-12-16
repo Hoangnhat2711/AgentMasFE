@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Bot, Check, Palette, Sparkles } from 'lucide-react';
+import { agentService } from '../src/services';
+import { Header, Form, FormField, Button } from '../src/components/ui';
 
 const CreateAgent: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -91,74 +93,77 @@ const CreateAgent: React.FC = () => {
     { name: 'stone-500', bg: 'bg-stone-500' },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert(`Agent "${formData.name}" created successfully! (Mock action)`);
-    // In real app, call API to create agent
-    setFormData({ name: '', description: '', role: 'General Assistant', color: 'blue-500' });
+    
+    try {
+      const response = await agentService.createAgent({
+        name: formData.name,
+        description: formData.description,
+        role: formData.role,
+        color: formData.color,
+      });
+
+      if (response.success) {
+        alert(`Agent "${formData.name}" created successfully!`);
+        setFormData({ name: '', description: '', role: 'General Assistant', color: 'blue-500' });
+      } else {
+        alert(`Failed to create agent: ${response.error}`);
+      }
+    } catch (error) {
+      console.error('Failed to create agent:', error);
+      alert('Failed to create agent');
+    }
   };
 
   return (
     <div className="flex h-full flex-col bg-transparent overflow-hidden">
       {/* Header */}
-      <div className="px-8 py-6 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-sm">
-        <h1 className="text-3xl font-heading font-bold text-brand-navy flex items-center gap-3">
-          <Bot size={32} className="text-brand-blue" />
-          Create New Agent
-        </h1>
-        <p className="text-slate-500 mt-2 text-lg">Define a new AI assistant with specific roles and capabilities.</p>
-      </div>
+      <Header 
+        title="Create New Agent"
+        subtitle="Define a new AI assistant with specific roles and capabilities."
+        icon={Bot}
+        iconColor="text-brand-blue"
+      />
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-8">
         <div className="max-w-3xl mx-auto">
-          <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-xl rounded-2xl border border-white/60 shadow-xl p-8 space-y-8 ring-1 ring-white/50">
-            
-            {/* Agent Identity */}
-            <div className="space-y-6">
-              <h2 className="text-xl font-bold text-brand-navy border-b border-gray-100 pb-2">Identity</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-600 uppercase tracking-wide">Agent Name</label>
-                  <input
+          <Form onSubmit={handleSubmit}>
+            <div className="space-y-8">
+              {/* Agent Identity */}
+              <div className="space-y-6">
+                <h2 className="text-xl font-bold text-brand-navy border-b border-gray-100 pb-2">Identity</h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    label="Agent Name"
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(value) => setFormData({ ...formData, name: value })}
                     placeholder="e.g., CodeWizard"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white/50 focus:bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none font-medium"
                     required
                   />
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-600 uppercase tracking-wide">Role / Persona</label>
-                  <select
+                  
+                  <FormField
+                    label="Role / Persona"
+                    type="select"
                     value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white/50 focus:bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none font-medium appearance-none cursor-pointer"
-                  >
-                    <option>General Assistant</option>
-                    <option>Data Analyst</option>
-                    <option>Coding Expert</option>
-                    <option>Creative Writer</option>
-                    <option>Customer Support</option>
-                  </select>
+                    onChange={(value) => setFormData({ ...formData, role: value })}
+                    options={["General Assistant", "Data Analyst", "Coding Expert", "Creative Writer", "Customer Support"]}
+                  />
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-600 uppercase tracking-wide">Description & Instructions</label>
-                <textarea
+                <FormField
+                  label="Description & Instructions"
+                  type="textarea"
                   value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  onChange={(value) => setFormData({ ...formData, description: value })}
                   placeholder="Describe what this agent does and how it should behave..."
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white/50 focus:bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none font-medium resize-none"
                   required
                 />
               </div>
-            </div>
 
             {/* Visual Customization */}
             <div className="space-y-6">
@@ -212,21 +217,23 @@ const CreateAgent: React.FC = () => {
               </div>
             </div>
 
-            {/* Actions */}
-            <div className="pt-4 flex justify-end gap-4">
-              <button type="button" className="px-6 py-3 rounded-xl font-bold text-slate-500 hover:bg-slate-100 transition-all">
-                Cancel
-              </button>
-              <button 
-                type="submit"
-                className="flex items-center gap-2 px-8 py-3 bg-brand-blue text-white rounded-xl font-bold hover:bg-blue-600 shadow-lg shadow-blue-500/30 hover:shadow-blue-600/40 hover:-translate-y-0.5 transition-all"
-              >
-                <Sparkles size={18} />
-                Create Agent
-              </button>
+              {/* Actions */}
+              <div className="pt-4 flex justify-end gap-4">
+                <Button 
+                  type="button" 
+                  variant="ghost"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  type="submit"
+                  icon={Sparkles}
+                >
+                  Create Agent
+                </Button>
+              </div>
             </div>
-
-          </form>
+          </Form>
         </div>
       </div>
     </div>

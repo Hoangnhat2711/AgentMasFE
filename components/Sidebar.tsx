@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageSquare, Database, Plus, Settings, LogOut, ChevronRight, Brain, Bot } from 'lucide-react';
 import { ViewMode } from '../types';
+import { Button } from '../src/components/ui';
 
 interface SidebarProps {
   currentView: ViewMode;
@@ -173,7 +174,11 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange, onNewChat 
             <p className="text-sm font-bold text-white truncate">Danny Cagen</p>
             <p className="text-xs text-slate-400 truncate">Admin Workspace</p>
           </div>
-          <Settings size={16} className="ml-auto text-slate-500 hover:text-white transition-colors" />
+          <Button 
+            variant="ghost"
+            icon={Settings}
+            className="ml-auto text-slate-500 hover:text-white transition-colors p-1.5"
+          />
         </div>
       </div>
       </div>

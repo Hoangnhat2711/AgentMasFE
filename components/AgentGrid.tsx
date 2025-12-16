@@ -1,6 +1,7 @@
 import React from 'react';
 import * as Icons from 'lucide-react';
 import { Agent } from '../types';
+import { Card } from '../src/components/ui';
 
 interface AgentGridProps {
   agents: Agent[];

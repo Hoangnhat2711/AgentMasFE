@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Send, Bot, User, RefreshCcw, Database, X, Check } from 'lucide-react';
 import { Agent, Message } from '../types';
+import { Header, Button, Form, FormField } from '../src/components/ui';
 
 interface ChatInterfaceProps {
   agent: Agent | null;
@@ -24,6 +25,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [inputValue, setInputValue] = useState('');
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [summaryContent, setSummaryContent] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -34,12 +36,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     scrollToBottom();
   }, [messages, isTyping]);
 
-  const handleSubmit = (e?: React.FormEvent) => {
+  const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (isTyping) return;
+    if (isTyping || isSending) return;
     if (inputValue.trim()) {
-      onSendMessage(inputValue);
+      setIsSending(true);
       setInputValue('');
+      await onSendMessage(inputValue);
+      setIsSending(false);
     }
   };
 
@@ -59,7 +63,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (isTyping) return;
+    if (isTyping || isSending) return;
     if (e.key === 'Enter' && !e.shiftKey) {
       if (e.nativeEvent.isComposing) {
         return;
@@ -94,12 +98,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         
         {/* Header Actions */}
         <div className="flex items-center gap-2">
-           <button className="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-white/50 transition-all" title="View Details">
+           <Button 
+             variant="ghost"
+             title="View Details"
+           >
              <div className="w-5 h-5 border-2 border-current rounded-full flex items-center justify-center text-[10px] font-bold">i</div>
-           </button>
-           <button className="p-2.5 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all" title="Clear History">
-             <RefreshCcw size={18} />
-           </button>
+           </Button>
+           <Button 
+             variant="danger"
+             icon={RefreshCcw}
+             title="Clear History"
+           />
         </div>
       </div>
 
@@ -163,34 +172,33 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             <input
               type="text"
               className="flex-1 bg-transparent px-6 py-4 text-base text-brand-navy placeholder-gray-400 focus:outline-none font-sans"
-              placeholder={agent ? (isTyping ? "Processing..." : placeholder) : "Please select an agent first..."}
+              placeholder={agent ? (isTyping || isSending ? "Processing..." : placeholder) : "Please select an agent first..."}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              disabled={!agent || isTyping}
+              disabled={!agent || isTyping || isSending}
               autoFocus
             />
             
             <div className="flex items-center gap-2 mr-3">
               {/* Update Knowledge Button */}
               {onUpdateKnowledge && messages.length > 0 && (
-                <button
+                <Button
+                  variant="secondary"
                   onClick={handleUpdateClick}
-                  className="inline-flex items-center justify-center rounded-xl px-3 py-2 text-slate-500 hover:text-brand-blue hover:bg-blue-50 transition-all border border-transparent hover:border-blue-100"
+                  icon={Database}
                   title="Update Knowledge Base"
                 >
-                  <Database size={18} />
                   <span className="ml-2 text-sm font-bold hidden sm:inline">Update</span>
-                </button>
+                </Button>
               )}
 
-            <button
-              onClick={() => handleSubmit()}
-              disabled={!inputValue.trim() || !agent || isTyping}
-                className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 bg-brand-blue text-white hover:bg-blue-700 transition-all disabled:opacity-50 disabled:hover:bg-brand-blue shadow-md shadow-blue-500/20"
-            >
-              <Send size={18} strokeWidth={2.5} />
-            </button>
+              <Button
+                onClick={() => handleSubmit()}
+                disabled={!inputValue.trim() || !agent || isTyping || isSending}
+                icon={isSending ? RefreshCcw : Send}
+                className={isSending ? "animate-spin" : ""}
+              />
             </div>
           </div>
           <p className="mt-3 text-center text-xs text-gray-400 font-sans">

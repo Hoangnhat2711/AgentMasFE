@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import ChatInterface from './components/ChatInterface';
 import KnowledgeBase from './components/KnowledgeBase';
 import CreateMemories from './components/CreateMemories';
 import CreateAgent from './components/CreateAgent';
 import { ViewMode, Agent, Message } from './types';
-import { MOCK_AGENTS, MOCK_DOCUMENTS, INITIAL_WELCOME_MESSAGE } from './constants';
+import { agentService, messageService } from './src/services';
 import { ArrowRight, Info, Sparkles } from 'lucide-react';
+import { Button, Loading } from './src/components/ui';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewMode>('chat');
@@ -18,56 +19,92 @@ function App() {
   const [isTyping, setIsTyping] = useState(false);
   const [homeInputValue, setHomeInputValue] = useState('');
   const [showSelectionPrompt, setShowSelectionPrompt] = useState(false);
+  const [agents, setAgents] = useState<Agent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Load agents on component mount
+  useEffect(() => {
+    const loadAgents = async () => {
+      try {
+        const response = await agentService.getAgents();
+        if (response.success) {
+          setAgents(response.data);
+        }
+      } catch (error) {
+        console.error('Failed to load agents:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAgents();
+  }, []);
 
   // Helper to get current agent's messages or default
   const currentMessages = selectedAgent 
     ? (messages[selectedAgent.id] || []) 
-    : [INITIAL_WELCOME_MESSAGE];
+    : [{ id: 'msg-init', role: 'assistant' as const, content: 'Hello! I am Agent Mas. Select a project (Agent) to begin chatting, or manage its knowledge base.', timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }];
 
   const handleAgentSelect = (agent: Agent) => {
     setSelectedAgent(agent);
     setShowSelectionPrompt(false);
-    // Không tự động gửi tin nhắn, user phải nhập và gửi sau khi chọn agent
+    // Load messages for selected agent
+    const loadMessages = async () => {
+      try {
+        const response = await messageService.getMessages(agent.id);
+        if (response.success) {
+          setMessages(prev => ({
+            ...prev,
+            [agent.id]: response.data,
+          }));
+        }
+      } catch (error) {
+        console.error('Failed to load messages:', error);
+      }
+    };
+
+    loadMessages();
   };
 
   // Centralized message processing logic
-  const processMessage = (text: string, agent: Agent) => {
-    // Generate unique ID using timestamp and random string
-    const generateId = () => Date.now().toString() + Math.random().toString(36).substring(2, 9);
-
-    const newMessage: Message = {
-      id: generateId(),
-      role: 'user',
-      content: text,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    setMessages(prev => ({
-      ...prev,
-      [agent.id]: [...(prev[agent.id] || []), newMessage]
-    }));
-
-    setIsTyping(true);
-
-    // Mock AI Response
-    setTimeout(() => {
-      const responseContent = currentView === 'training' 
-        ? `Thanks! I've updated the knowledge base for ${agent.name} with this new information.`
-        : `This is a simulated response from ${agent.name} regarding "${text}". In a real app, this would be connected to the Gemini API.`;
-
-      const aiMessage: Message = {
-        id: generateId(),
-        role: 'assistant',
-        content: responseContent,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  const processMessage = async (text: string, agent: Agent) => {
+    try {
+      setIsTyping(true);
+      
+      // Add user message immediately to the UI
+      const userMessage = {
+        id: `msg-${Date.now()}`,
+        role: 'user' as const,
+        content: text,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
-
+      
       setMessages(prev => ({
         ...prev,
-        [agent.id]: [...(prev[agent.id] || []), aiMessage]
+        [agent.id]: [...(prev[agent.id] || []), userMessage]
       }));
+      
+      const response = await messageService.sendMessage({
+        agentId: agent.id,
+        content: text,
+        isTrainingMode: currentView === 'training',
+      });
+
+      if (response.success) {
+        // Refresh messages for this agent to get the AI response
+        const messagesResponse = await messageService.getMessages(agent.id);
+        if (messagesResponse.success) {
+          setMessages(prev => ({
+            ...prev,
+            [agent.id]: messagesResponse.data,
+          }));
+        }
+      }
+    } catch (error) {
+      console.error('Failed to send message:', error);
+    } finally {
       setIsTyping(false);
-    }, 1500);
+    }
   };
 
   const handleSendMessage = (text: string) => {
@@ -99,17 +136,33 @@ function App() {
     setMessages({}); 
   };
 
-  const handleSaveDocument = (docId: string, content: string) => {
-    alert(`Document ${docId} saved! (Mock action)`);
+  const handleSaveDocument = async (docId: string, content: string) => {
+    try {
+      // This would be implemented with documentService
+      console.log(`Document ${docId} saved with content:`, content);
+      alert(`Document ${docId} saved! (Mock action)`);
+    } catch (error) {
+      console.error('Failed to save document:', error);
+      alert('Failed to save document');
+    }
   };
 
-  const handleUpdateKnowledge = (content: string) => {
-    // Mock update knowledge base
-    console.log("Updating knowledge base with:", content);
-    alert(`Successfully updated knowledge base for ${selectedAgent?.name}!\n\nContent Summary:\n${content.substring(0, 100)}...`);
+  const handleUpdateKnowledge = async (content: string) => {
+    try {
+      console.log("Updating knowledge base with:", content);
+      alert(`Successfully updated knowledge base for ${selectedAgent?.name}!\n\nContent Summary:\n${content.substring(0, 100)}...`);
+    } catch (error) {
+      console.error('Failed to update knowledge base:', error);
+      alert('Failed to update knowledge base');
+    }
   };
 
   const renderContent = () => {
+    // Show loading state
+    if (loading) {
+      return <Loading text="Loading agents..." />;
+    }
+
     // 1. Create Agent View
     if (currentView === 'create-agent') {
       return <CreateAgent />;
@@ -125,8 +178,8 @@ function App() {
       return (
         <KnowledgeBase 
           agent={selectedAgent}
-          agents={MOCK_AGENTS}
-          documents={selectedAgent ? (MOCK_DOCUMENTS[selectedAgent.id] || []) : []}
+          agents={agents}
+          documents={[]} // Will be loaded from API
           onSave={handleSaveDocument}
           onSelectAgent={handleAgentSelect}
           onGoBack={() => setSelectedAgent(null)}
@@ -172,7 +225,7 @@ function App() {
           </div>
 
           {/* Large Input Area */}
-          <div className="relative w-full max-w-2xl mx-auto">
+          <div className="relative w-full max-w-2xl mx-auto -mb-4">
             <form onSubmit={handleHomeInputSubmit} className="relative flex items-center group">
               {/* Darker Glow Effect for Depth & Reduced Glare */}
               <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-r from-slate-400/20 to-gray-400/20 blur-xl transition-opacity duration-500 ${homeInputValue ? 'opacity-100' : 'opacity-50'}`}></div>
@@ -193,13 +246,12 @@ function App() {
                   autoFocus={selectedAgent ? true : false}
                   />
                 <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                     <button 
+                     <Button 
                       type="submit"
-                    className={`rounded-lg p-2 transition-all duration-300 flex items-center justify-center ${homeInputValue.trim() && selectedAgent ? 'bg-brand-blue text-white shadow-lg scale-100' : 'bg-gray-100 text-gray-400 scale-95 cursor-default'}`}
-                    disabled={!homeInputValue.trim() || !selectedAgent}
-                    >
-                    <ArrowRight size={18} />
-                    </button>
+                      icon={ArrowRight}
+                      disabled={!homeInputValue.trim() || !selectedAgent}
+                      className={`rounded-lg p-2 transition-all duration-300 flex items-center justify-center ${homeInputValue.trim() && selectedAgent ? 'bg-brand-blue text-white shadow-lg scale-100' : 'bg-gray-100 text-gray-400 scale-95 cursor-default'}`}
+                    />
                 </div>
               </div>
             </form>
@@ -216,69 +268,29 @@ function App() {
           </div>
 
           {/* Quick Agent Selection Grid */}
-          <div className="pt-6">
-            <div className="flex items-center justify-center gap-4 mb-8">
+          <div className="pt-0">
+            <div className="flex items-center justify-center gap-4 mb-0">
                <div className="h-[1px] w-12 bg-gray-200"></div>
                <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400">Select an Agent to Begin</h3>
                <div className="h-[1px] w-12 bg-gray-200"></div>
             </div>
             
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {MOCK_AGENTS.map((agent) => {
+            <div className="flex flex-wrap justify-center gap-3">
+              {agents.map((agent) => {
                 const hasInput = homeInputValue.trim().length > 0;
                 const isSelected = selectedAgent?.id === agent.id;
-                // Parse color for strip
-                const colorClass = agent.color.replace('bg-', 'bg-').replace('text-', 'bg-').split(' ')[0];
                 
                 return (
                   <button
                     key={agent.id}
                     onClick={() => handleAgentSelect(agent)}
-                    className={`group relative flex items-center gap-4 rounded-lg px-4 py-3 text-left transition-all duration-300 overflow-hidden border
+                    className={`group relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border
                       ${isSelected 
-                        ? 'bg-white border-brand-blue/20 shadow-lg shadow-brand-blue/5 ring-1 ring-brand-blue/5 translate-y-[-2px]' 
-                        : 'bg-white/60 border-white/60 hover:bg-white hover:border-white hover:shadow-md hover:translate-y-[-2px]'}
-                      shadow-sm
+                        ? 'bg-gradient-to-r from-brand-blue/90 to-blue-600 text-white shadow-md shadow-brand-blue/20 border-brand-blue/50' 
+                        : 'bg-slate-100/70 text-slate-700 border-slate-300/50 hover:bg-slate-200/80 hover:border-slate-400/60 hover:text-slate-800'}
                     `}
                   >
-                    {/* Colorful Left Border Strip */}
-                    <div className={`absolute left-0 top-0 bottom-0 w-1 transition-all duration-300 ${
-                      isSelected ? 'bg-brand-blue' : `${colorClass} opacity-40 group-hover:opacity-100`
-                    }`}></div>
-
-                    <div className="w-full flex items-center gap-3">
-                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${
-                        isSelected 
-                          ? 'bg-brand-blue/10 text-brand-blue scale-110' 
-                          : `${agent.color} bg-opacity-10 group-hover:bg-opacity-20 group-hover:scale-110`
-                      }`}>
-                         <div className="h-2 w-2 rounded-full bg-current"></div>
-                    </div>
-                    
-                      <div className="flex-1 min-w-0">
-                        <h3 className={`text-sm font-bold transition-colors truncate ${isSelected ? 'text-brand-blue' : 'text-brand-navy group-hover:text-brand-blue'}`}>
-                          {agent.name}
-                        </h3>
-                        <p className="text-[11px] leading-relaxed text-slate-500 truncate group-hover:text-slate-600">
-                          {agent.description}
-                        </p>
-                        </div>
-
-                      {/* Action Indicator */}
-                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                        isSelected 
-                          ? 'bg-brand-blue text-white shadow-md shadow-brand-blue/20' 
-                          : 'bg-white/50 text-slate-400 group-hover:bg-brand-blue/10 group-hover:text-brand-blue'
-                      }`}>
-                        {isSelected ? (
-                           hasInput ? <span className="text-[10px] font-bold">GO</span> : <div className="h-2 w-2 bg-white rounded-full"></div>
-                        ) : (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
-                            <path d="m9 18 6-6-6-6"/>
-                          </svg>
-                        )}
-                      </div>
-                    </div>
+                    {agent.name}
                   </button>
                 );
               })}

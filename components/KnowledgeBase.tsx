@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Agent, Document } from '../types';
 import { FileText, FileJson, FileCode, Search, Save, Trash2, FilePlus, ArrowLeft, Bold, Italic, List, Link as LinkIcon, MoreHorizontal, FileImage, Database, X } from 'lucide-react';
 import AgentGrid from './AgentGrid';
+import { documentService } from '../src/services';
+import { Header, Tabs, Card, Button, Form, FormField, Loading } from '../src/components/ui';
 
 interface KnowledgeBaseProps {
   agent: Agent | null;
@@ -23,13 +25,33 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
   const [newImageCaption, setNewImageCaption] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const docFileInputRef = useRef<HTMLInputElement>(null);
-  const [localDocs, setLocalDocs] = useState<Document[]>(documents);
+  const [localDocs, setLocalDocs] = useState<Document[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  // Update editor content when selection changes
+  // Load documents when agent is selected
   useEffect(() => {
-    setLocalDocs(documents);
-    setSelectedDocId(documents[0]?.id ?? null);
-  }, [agent?.id, documents]);
+    const loadDocuments = async () => {
+      if (!agent) {
+        setLocalDocs([]);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await documentService.getDocuments(agent.id);
+        if (response.success) {
+          setLocalDocs(response.data);
+          setSelectedDocId(response.data[0]?.id ?? null);
+        }
+      } catch (error) {
+        console.error('Failed to load documents:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadDocuments();
+  }, [agent?.id]);
 
   useEffect(() => {
     if (selectedDocId) {
@@ -56,114 +78,107 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
     }
   }, [selectedCategory, agent?.id, localDocs]);
 
-  const handleCreateFile = (e: React.FormEvent) => {
+  const handleCreateFile = async (e: React.FormEvent) => {
     e.preventDefault();
-    const id = `temp-${Date.now()}`;
+    
+    if (!agent) return;
+    
     const ext = newFileName.split('.').pop() || (selectedCategory === 'image' ? 'png' : 'md');
-    const today = new Date().toISOString().split('T')[0];
-    const newDoc: Document = {
-      id,
-      filename: newFileName || `untitled.${ext}`,
-      fileType: ext,
-      size: (newFileDesc?.length || 0) + (newImageCaption?.length || 0),
-      content: selectedCategory === 'image'
-        ? `${newImageCaption}\n${newFileDesc}\n${newImageUrl}`
-        : newFileDesc,
-      lastModified: today,
-      imageUrl: selectedCategory === 'image' ? newImageUrl : undefined,
-      caption: selectedCategory === 'image' ? newImageCaption : undefined,
-      description: newFileDesc,
-    };
+    
+    try {
+      const response = await documentService.createDocument({
+        agentId: agent.id,
+        filename: newFileName || `untitled.${ext}`,
+        fileType: ext,
+        content: selectedCategory === 'image'
+          ? `${newImageCaption}\n${newFileDesc}\n${newImageUrl}`
+          : newFileDesc,
+        description: newFileDesc,
+        imageUrl: selectedCategory === 'image' ? newImageUrl : undefined,
+        caption: selectedCategory === 'image' ? newImageCaption : undefined,
+      });
 
-    setLocalDocs(prev => [...prev, newDoc]);
-    setSelectedDocId(id);
-    onSave(id, newDoc.content);
-
-    setShowNewFileModal(false);
-    setNewFileName('');
-    setNewFileDesc('');
-    setNewImageUrl('');
-    setNewImageCaption('');
+      if (response.success) {
+        // Refresh documents list
+        const docsResponse = await documentService.getDocuments(agent.id);
+        if (docsResponse.success) {
+          setLocalDocs(docsResponse.data);
+          setSelectedDocId(response.data.id);
+        }
+        
+        onSave(response.data.id, response.data.content);
+        
+        setShowNewFileModal(false);
+        setNewFileName('');
+        setNewFileDesc('');
+        setNewImageUrl('');
+        setNewImageCaption('');
+      }
+    } catch (error) {
+      console.error('Failed to create document:', error);
+      alert('Failed to create document');
+    }
   };
+
+  // Show loading state
+  if (loading) {
+    return <Loading text="Loading documents..." />;
+  }
 
   // View: No Agent Selected (Dashboard Mode)
   if (!agent) {
     return (
       <div className="flex h-full flex-col bg-transparent overflow-hidden">
         {/* Header - Enhanced Design */}
-        <div className="px-8 py-8 bg-gradient-to-b from-slate-50/80 to-white/40 backdrop-blur-xl border-b border-white/60 shadow-sm relative overflow-hidden">
-           <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
-           <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="relative z-10 flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-heading font-extrabold text-brand-navy flex items-center gap-4 tracking-tight">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-emerald-50/50 shadow-lg shadow-emerald-900/5 ring-1 ring-white/60">
-                  <Database size={28} className="text-emerald-500 drop-shadow-sm" />
-                </div>
-                Knowledge Base Manager
-              </h1>
-              <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed max-w-2xl">
-                Select a project below to view, edit, and manage its training documents and configuration.
-              </p>
-            </div>
-            
-            <div className="hidden lg:block">
-               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 border border-white/60 shadow-sm backdrop-blur-sm">
-                 <span className="relative flex h-2.5 w-2.5">
-                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                 </span>
-                 <span className="text-xs font-bold text-emerald-700 tracking-wide uppercase">System Ready</span>
-               </div>
-            </div>
-          </div>
-        </div>
+        <Header 
+          title="Knowledge Base Manager"
+          subtitle="Select a project below to view, edit, and manage its training documents and configuration."
+          icon={Database}
+          iconColor="text-emerald-500"
+          statusText="System Ready"
+          statusColor="emerald"
+        />
 
         <div className="flex-1 overflow-y-auto p-8">
           <div className="mx-auto w-full max-w-7xl">
 
           {/* Stats Row - Unified Control Panel Style */}
           <div className="mb-10 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-lg ring-1 ring-white/40 flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-white/20 overflow-hidden">
-            <div className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group">
-               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/10 to-blue-600/5 text-blue-600 ring-1 ring-blue-500/20 group-hover:scale-110 transition-transform duration-300">
-                 <FileText size={20} strokeWidth={1.5} />
-               </div>
-               <div>
-                 <p className="text-2xl font-heading font-light text-brand-navy leading-none tracking-tight">1,248</p>
-                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-1 group-hover:text-blue-600 transition-colors">Documents</p>
-               </div>
-            </div>
+            <Card 
+              title="1,248"
+              content="Documents"
+              badge=""
+              icon={FileText}
+              iconColor="text-blue-600"
+              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+            />
             
-            <div className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group">
-               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-600/5 text-purple-600 ring-1 ring-purple-500/20 group-hover:scale-110 transition-transform duration-300">
-                 <Save size={20} strokeWidth={1.5} />
-               </div>
-               <div>
-                 <p className="text-2xl font-heading font-light text-brand-navy leading-none tracking-tight">4.2 <span className="text-base font-bold text-slate-400">GB</span></p>
-                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-1 group-hover:text-purple-600 transition-colors">Storage</p>
-               </div>
-            </div>
+            <Card 
+              title="4.2 GB"
+              content="Storage"
+              badge=""
+              icon={Save}
+              iconColor="text-purple-600"
+              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+            />
 
-            <div className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group">
-               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500/10 to-indigo-600/5 text-indigo-600 ring-1 ring-indigo-500/20 group-hover:scale-110 transition-transform duration-300">
-                 <FileCode size={20} strokeWidth={1.5} />
-               </div>
-               <div>
-                 <p className="text-2xl font-heading font-light text-brand-navy leading-none tracking-tight">2<span className="text-base font-bold text-slate-400">h ago</span></p>
-                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-1 group-hover:text-indigo-600 transition-colors">Last Sync</p>
-               </div>
-            </div>
+            <Card 
+              title="2h ago"
+              content="Last Sync"
+              badge=""
+              icon={FileCode}
+              iconColor="text-indigo-600"
+              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+            />
 
-            <div className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group">
-               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-pink-500/10 to-rose-600/5 text-rose-600 ring-1 ring-pink-500/20 group-hover:scale-110 transition-transform duration-300">
-                 <FileImage size={20} strokeWidth={1.5} />
-               </div>
-               <div>
-                 <p className="text-2xl font-heading font-light text-brand-navy leading-none tracking-tight">342</p>
-                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-1 group-hover:text-rose-600 transition-colors">Images</p>
-               </div>
-            </div>
+            <Card 
+              title="342"
+              content="Images"
+              badge=""
+              icon={FileImage}
+              iconColor="text-rose-600"
+              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+            />
           </div>
 
             <div className="mb-6 flex items-center gap-4">
@@ -195,13 +210,12 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
       {/* Header - Transparent Floating Style (like ChatInterface) */}
       <div className="px-8 py-5 relative z-20 bg-gradient-to-b from-slate-50/90 to-transparent backdrop-blur-sm flex items-center justify-between">
         <div className="flex items-center gap-5">
-          <button 
+          <Button 
+            variant="ghost"
             onClick={onGoBack}
-            className="rounded-xl p-2.5 text-slate-500 hover:bg-white/50 hover:text-brand-blue transition-all"
+            icon={ArrowLeft}
             title="Back to Projects"
-          >
-            <ArrowLeft size={20} />
-          </button>
+          />
           <div className="flex items-center gap-4">
             <div className={`relative flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg shadow-blue-500/10 ${agent.color} bg-opacity-20 ring-1 ring-white/50`}>
               <Database size={28} className="text-brand-navy drop-shadow-sm" />
@@ -224,16 +238,17 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
         
         {/* Header Actions */}
         <div className="flex items-center gap-2">
-           <button className="p-2.5 rounded-xl text-slate-400 hover:text-brand-blue hover:bg-white/50 transition-all" title="Settings">
-             <MoreHorizontal size={18} />
-           </button>
-           <button 
-             className="flex items-center gap-2 rounded-xl bg-brand-blue px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-600 hover:shadow-blue-600/30 transition-all"
+           <Button 
+             variant="ghost"
+             icon={MoreHorizontal}
+             title="Settings"
+           />
+           <Button 
+             icon={FilePlus}
              onClick={() => setShowNewFileModal(true)}
            >
-              <FilePlus size={16} />
               <span className="hidden sm:inline">New File</span>
-           </button>
+           </Button>
         </div>
       </div>
 

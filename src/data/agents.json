@@ -1,0 +1,44 @@
+[
+  {
+    "id": "agent-1",
+    "name": "HandWash",
+    "description": "Computer vision model for detecting proper hand washing techniques.",
+    "iconName": "Droplets",
+    "color": "bg-blue-100 text-blue-600"
+  },
+  {
+    "id": "agent-2",
+    "name": "UsePhone",
+    "description": "Detects mobile phone usage duration to prevent distraction.",
+    "iconName": "Smartphone",
+    "color": "bg-indigo-100 text-indigo-600"
+  },
+  {
+    "id": "agent-3",
+    "name": "Sit5Minute",
+    "description": "Health monitor ensuring breaks are taken every hour.",
+    "iconName": "Armchair",
+    "color": "bg-green-100 text-green-600"
+  },
+  {
+    "id": "agent-4",
+    "name": "AI Slides",
+    "description": "Generates presentation decks from text prompts.",
+    "iconName": "Presentation",
+    "color": "bg-orange-100 text-orange-600"
+  },
+  {
+    "id": "agent-5",
+    "name": "Full-Stack",
+    "description": "Code assistant for React and Node.js projects.",
+    "iconName": "Layers",
+    "color": "bg-purple-100 text-purple-600"
+  },
+  {
+    "id": "agent-6",
+    "name": "Magic Design",
+    "description": "UI/UX generation assistant.",
+    "iconName": "Wand2",
+    "color": "bg-pink-100 text-pink-600"
+  }
+]

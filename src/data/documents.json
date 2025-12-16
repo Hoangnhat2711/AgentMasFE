@@ -1,0 +1,254 @@
+{
+  "agent-1": [
+    {
+      "id": "doc-1",
+      "filename": "handwash-detection-guide.md",
+      "fileType": "md",
+      "size": 512,
+      "content": "# Hand Wash Detection Guide\n\n## Overview\nThis model identifies 7 steps of hand washing.\n\n1. Wet Hands\n2. Apply Soap\n3. Rub Palms...",
+      "lastModified": "2023-10-25"
+    },
+    {
+      "id": "doc-1b",
+      "filename": "dataset-specs.json",
+      "fileType": "json",
+      "size": 1024,
+      "content": "{\n  \"resolution\": \"1920x1080\",\n  \"fps\": 30,\n  \"labels\": [\"soap\", \"water\", \"hands\"]\n}",
+      "lastModified": "2023-10-26"
+    },
+    {
+      "id": "doc-1c",
+      "filename": "training-protocol.pdf",
+      "fileType": "pdf",
+      "size": 2048,
+      "content": "Training Protocol for Hand Wash Detection Model\n\nThis document outlines the comprehensive training protocol for the hand wash detection AI model.\n\n## Data Collection\n- Minimum 10,000 video samples\n- Various lighting conditions\n- Different skin tones\n- Multiple camera angles\n\n## Model Architecture\n- Convolutional Neural Network (CNN)\n- 3D convolution layers for temporal analysis\n- Attention mechanism for key frame identification\n\n## Evaluation Metrics\n- Precision: >95%\n- Recall: >92%\n- F1 Score: >93%",
+      "lastModified": "2023-10-27"
+    },
+    {
+      "id": "doc-1d",
+      "filename": "implementation-guide.docx",
+      "fileType": "docx",
+      "size": 1536,
+      "content": "Implementation Guide for Hand Wash Detection System\n\n## System Requirements\n- CPU: Intel i5 or equivalent\n- RAM: 8GB minimum\n- Camera: 1080p minimum\n- Storage: 500MB for model files\n\n## Installation Steps\n1. Install Python 3.8+\n2. Install required packages: pip install -r requirements.txt\n3. Download model weights\n4. Configure camera settings\n5. Run detection script\n\n## Troubleshooting\n- Common issues and solutions\n- Performance optimization tips",
+      "lastModified": "2023-10-28"
+    },
+    {
+      "id": "doc-1e",
+      "filename": "compliance-report.xlsx",
+      "fileType": "xlsx",
+      "size": 856,
+      "content": "WHO Compliance Report for Hand Wash Detection\n\n## Compliance Standards Met\n✓ WHO Hand Hygiene Guidelines\n✓ CDC Recommendations\n✓ ISO 45001 Occupational Health\n\n## Performance Metrics\n- Detection Accuracy: 96.2%\n- False Positive Rate: 3.8%\n- Processing Time: <200ms per frame\n\n## Certification Status\n- CE Mark: Approved\n- FDA Clearance: Pending\n- ISO Certification: In Progress",
+      "lastModified": "2023-10-29"
+    }
+  ],
+  "agent-2": [
+    {
+      "id": "doc-2",
+      "filename": "phone-usage-policy.txt",
+      "fileType": "txt",
+      "size": 456,
+      "content": "Policy: Employees should not use phones for more than 5 minutes per hour during focus time.",
+      "lastModified": "2023-11-01"
+    },
+    {
+      "id": "doc-2a",
+      "filename": "productivity-analysis.pdf",
+      "fileType": "pdf",
+      "size": 1284,
+      "content": "Productivity Analysis: Impact of Phone Usage\n\n## Executive Summary\nOur analysis shows a 23% productivity increase when phone usage is limited to 5 minutes per hour.\n\n## Methodology\n- 100 employees monitored over 3 months\n- Control group vs. limited phone usage group\n- Task completion time measured\n- Error rates tracked\n\n## Key Findings\n- Focus time increased by 37%\n- Task completion time reduced by 18%\n- Error rate decreased by 12%\n- Employee satisfaction maintained at 85%\n\n## Recommendations\n- Implement phone usage monitoring\n- Provide designated phone break areas\n- Educate on digital wellness",
+      "lastModified": "2023-11-02"
+    },
+    {
+      "id": "doc-2b",
+      "filename": "detection-algorithm.py",
+      "fileType": "py",
+      "size": 742,
+      "content": "# Phone Usage Detection Algorithm\n\nimport cv2\nimport numpy as np\nfrom datetime import datetime, timedelta\n\nclass PhoneDetector:\n    def __init__(self):\n        self.phone_cascade = cv2.CascadeClassifier('phone_cascade.xml')\n        self.usage_start = None\n        self.current_usage = 0\n        \n    def detect_phone(self, frame):\n        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)\n        phones = self.phone_cascade.detectMultiScale(gray, 1.1, 4)\n        \n        if len(phones) > 0:\n            if self.usage_start is None:\n                self.usage_start = datetime.now()\n            return True\n        else:\n            if self.usage_start is not None:\n                self.current_usage += (datetime.now() - self.usage_start).total_seconds()\n                self.usage_start = None\n            return False\n            \n    def get_usage_time(self):\n        if self.usage_start is not None:\n            return self.current_usage + (datetime.now() - self.usage_start).total_seconds()\n        return self.current_usage",
+      "lastModified": "2023-11-03"
+    },
+    {
+      "id": "doc-2c",
+      "filename": "user-manual.md",
+      "fileType": "md",
+      "size": 638,
+      "content": "# Phone Usage Monitor - User Manual\n\n## Getting Started\nThe Phone Usage Monitor helps maintain focus by tracking phone usage during work hours.\n\n## Features\n- Real-time phone detection\n- Usage time tracking\n- Notifications when limits exceeded\n- Productivity analytics\n\n## Setup Instructions\n1. Install the app on your device\n2. Grant camera permissions\n3. Configure your work hours\n4. Set usage limits (default: 5 minutes/hour)\n5. Start monitoring\n\n## Understanding the Dashboard\n- **Current Session**: Shows today's usage\n- **Weekly Trends**: Displays usage patterns\n- **Productivity Score**: Rates your focus level\n- **Alerts**: Notifies when limits are exceeded\n\n## Tips for Better Focus\n- Take designated phone breaks\n- Use focus mode on your device\n- Keep phone out of reach during deep work",
+      "lastModified": "2023-11-04"
+    },
+    {
+      "id": "doc-2d",
+      "filename": "privacy-policy.txt",
+      "fileType": "txt",
+      "size": 524,
+      "content": "Privacy Policy for Phone Usage Monitor\n\n## Data Collection\nWe only collect the following data:\n- Phone detection timestamps\n- Usage duration\n- App usage patterns (aggregated)\n\n## Data Storage\n- All data is stored locally on your device\n- No data is transmitted to external servers\n- You can export or delete your data at any time\n\n## Security Measures\n- Data encryption at rest\n- Secure authentication\n- Regular security updates\n\n## Your Rights\n- Access to your data\n- Right to delete\n- Right to export\n- Right to modify\n\n## Contact\nFor privacy concerns, contact: privacy@phonemonitor.com",
+      "lastModified": "2023-11-05"
+    }
+  ],
+  "agent-3": [
+    {
+      "id": "doc-3a",
+      "filename": "health-guidelines.md",
+      "fileType": "md",
+      "size": 892,
+      "content": "# Health Guidelines for Prolonged Sitting\n\n## Overview\nProlonged sitting has been linked to numerous health issues. Our agent reminds you to take regular breaks.\n\n## Health Risks\n- Increased risk of cardiovascular disease\n- Higher likelihood of diabetes\n- Musculoskeletal problems\n- Reduced life expectancy\n\n## Recommendations\n- Take a 5-minute break every hour\n- Stand and stretch during breaks\n- Walk around if possible\n- Stay hydrated\n\n## Benefits of Regular Breaks\n- Improved posture\n- Better circulation\n- Enhanced focus\n- Reduced eye strain\n- Increased productivity\n\n## Sources\n- American Heart Association\n- Mayo Clinic\n- CDC Workplace Health Guidelines",
+      "lastModified": "2023-11-10"
+    },
+    {
+      "id": "doc-3b",
+      "filename": "break-reminder-config.json",
+      "fileType": "json",
+      "size": 428,
+      "content": "{\n  \"breakSettings\": {\n    \"interval\": 3600,\n    \"duration\": 300,\n    \"type\": \"stretch\",\n    \"notifications\": true,\n    \"sound\": \"gentle-chime\",\n    \"skipWeekends\": false,\n    \"workHours\": {\n      \"start\": \"09:00\",\n      \"end\": \"17:00\"\n    }\n  },\n  \"exercises\": [\n    {\n      \"name\": \"Neck Stretch\",\n      \"duration\": 30,\n      \"instructions\": \"Gently tilt your head to each side, holding for 10 seconds.\"\n    },\n    {\n      \"name\": \"Shoulder Rolls\",\n      \"duration\": 30,\n      \"instructions\": \"Roll your shoulders backward 10 times, then forward 10 times.\"\n    }\n  ]\n}",
+      "lastModified": "2023-11-11"
+    },
+    {
+      "id": "doc-3c",
+      "filename": "ergonomics-guide.pdf",
+      "fileType": "pdf",
+      "size": 1536,
+      "content": "Workplace Ergonomics Guide\n\n## Chair Setup\n- Adjust height so feet are flat on floor\n- Backrest should support lumbar curve\n- Armrests at elbow height\n- Seat depth allowing 2-3 finger gap behind knees\n\n## Desk Configuration\n- Monitor at eye level or slightly below\n- Arms parallel to floor when typing\n- Frequently used items within reach\n- Adequate legroom\n\n## Lighting\n- Reduce glare on screen\n- Position light to side of monitor\n- Use task lighting for documents\n- Adjust brightness to comfortable level\n\n## Break Exercises\n- 5-minute routine for each break\n- Focus on stretching and movement\n- Include eye exercises\n- Deep breathing techniques",
+      "lastModified": "2023-11-12"
+    },
+    {
+      "id": "doc-3d",
+      "filename": "productivity-research.docx",
+      "fileType": "docx",
+      "size": 1124,
+      "content": "Research Report: Impact of Regular Breaks on Productivity\n\n## Abstract\nThis study examines the relationship between regular breaks and workplace productivity.\n\n## Methodology\n- 200 office workers participated\n- 4-week study period\n- Control group: No scheduled breaks\n- Test group: 5-minute breaks every hour\n- Productivity measured through task completion and error rates\n\n## Results\n- Test group showed 18% higher productivity\n- Error rates reduced by 24%\n- Employee satisfaction increased by 32%\n- Reported stress levels decreased by 28%\n\n## Conclusion\nRegular breaks significantly improve both productivity and wellbeing in the workplace.\n\n## Recommendations\n- Implement mandatory break policies\n- Provide break areas\n- Educate on break benefits\n- Monitor compliance",
+      "lastModified": "2023-11-13"
+    },
+    {
+      "id": "doc-3e",
+      "filename": "user-feedback.csv",
+      "fileType": "csv",
+      "size": 672,
+      "content": "UserID,Date,Rating,Feedback\n1001,2023-11-01,5,\"Great app! Really helps me remember to take breaks.\"\n1002,2023-11-02,4,\"Works well, would like more exercise options.\"\n1003,2023-11-03,5,\"Simple and effective. My back pain has improved.\"\n1004,2023-11-04,5,\"The reminders are perfectly timed.\"\n1005,2023-11-05,4,\"Love the statistics feature. Very motivating.\"\n1006,2023-11-06,5,\"Has become an essential part of my work routine.\"\n1007,2023-11-07,5,\"Helped me be more mindful about my health at work.\"\n1008,2023-11-08,4,\"Would like to see more detailed health insights.\"\n1009,2023-11-09,5,\"Excellent app. Highly recommend to office workers.\"\n1010,2023-11-10,5,\"The break exercises are perfect for quick relief.\"\nAverage Rating,4.7,",
+      "lastModified": "2023-11-14"
+    }
+  ],
+  "agent-4": [
+    {
+      "id": "doc-4a",
+      "filename": "slide-templates.pptx",
+      "fileType": "pptx",
+      "size": 2048,
+      "content": "AI Slide Templates Collection\n\n## Business Templates\n- Executive Summary\n- Quarterly Review\n- Project Proposal\n- Marketing Strategy\n\n## Educational Templates\n- Lesson Plan\n- Training Material\n- Research Presentation\n- Student Report\n\n## Creative Templates\n- Portfolio Showcase\n- Product Launch\n- Brand Presentation\n- Event Planning\n\n## Technical Templates\n- Technical Documentation\n- System Architecture\n- Data Analysis\n- Project Timeline\n\nEach template includes:\n- Consistent color scheme\n- Typography guidelines\n- Layout suggestions\n- Animation recommendations",
+      "lastModified": "2023-11-20"
+    },
+    {
+      "id": "doc-4b",
+      "filename": "design-principles.md",
+      "fileType": "md",
+      "size": 768,
+      "content": "# Design Principles for Effective Presentations\n\n## Visual Hierarchy\n- Most important information should be prominent\n- Use size, color, and placement to guide attention\n- Limit text to key points\n\n## Color Theory\n- Use complementary colors for contrast\n- Limit palette to 3-4 main colors\n- Consider color blindness accessibility\n- Use color to evoke appropriate emotions\n\n## Typography\n- Choose readable fonts\n- Maintain consistent font hierarchy\n- Limit number of different fonts\n- Ensure adequate contrast\n\n## Layout Guidelines\n- Rule of thirds for visual balance\n- Adequate white space\n- Consistent alignment\n- Logical flow of information\n\n## Content Guidelines\n- One main idea per slide\n- Use visuals to support text\n- Keep text minimal\n- Tell a coherent story",
+      "lastModified": "2023-11-21"
+    },
+    {
+      "id": "doc-4c",
+      "filename": "prompt-engineering.txt",
+      "fileType": "txt",
+      "size": 592,
+      "content": "Prompt Engineering Guide for AI Slides\n\n## Effective Prompts\n- Be specific about content type\n- Include desired tone and style\n- Specify number of slides\n- Mention target audience\n\n## Example Prompts\n\n### Business Presentation\n\"Create a 10-slide business presentation on quarterly sales results. Include executive summary, key metrics, regional breakdown, and future projections. Use professional blue color scheme.\"\n\n### Educational Content\n\"Generate a 15-slide educational presentation on climate change for high school students. Include causes, effects, and solutions. Use engaging visuals and simple language.\"\n\n### Technical Documentation\n\"Create a 8-slide technical presentation explaining API integration. Include architecture diagram, authentication methods, and code examples. Use clean, minimalist design.\"\n\n## Tips for Better Results\n- Provide context about your topic\n- Specify visual preferences\n- Mention any data to include\n- Request specific slide types if needed",
+      "lastModified": "2023-11-22"
+    },
+    {
+      "id": "doc-4d",
+      "filename": "export-options.pdf",
+      "fileType": "pdf",
+      "size": 896,
+      "content": "Export Options for AI Slides\n\n## Supported Formats\n- PowerPoint (.pptx)\n- Google Slides\n- PDF\n- PNG images\n- HTML5 web presentation\n\n## Export Settings\n### PowerPoint\n- Editable format\n- Preserves animations\n- Compatible with Office 2016+\n- File size optimization available\n\n### PDF\n- Print-ready quality\n- Multiple slide layouts\n- Presenter notes inclusion\n- Password protection option\n\n### Images\n- High resolution (300 DPI)\n- Transparent backgrounds\n- Multiple formats (PNG, JPG, SVG)\n- Batch export capability\n\n### Web Presentation\n- Responsive design\n- Interactive elements\n- Analytics integration\n- Shareable link\n\n## Advanced Options\n- Custom branding\n- Watermarking\n- Version control\n- Collaboration features",
+      "lastModified": "2023-11-23"
+    },
+    {
+      "id": "doc-4e",
+      "filename": "user-guide.docx",
+      "fileType": "docx",
+      "size": 1234,
+      "content": "User Guide: AI Slides Generator\n\n## Getting Started\nWelcome to AI Slides, the intelligent presentation generator that creates professional slides from your text prompts.\n\n## Creating Your First Presentation\n1. Sign in to your account\n2. Click 'Create New Presentation'\n3. Enter your topic or content\n4. Choose a template style\n5. Specify the number of slides\n6. Click 'Generate'\n\n## Customizing Your Slides\n- Change colors and fonts\n- Add your logo and branding\n- Insert images and videos\n- Adjust layout and spacing\n- Add animations and transitions\n\n## Advanced Features\n- Collaborative editing\n- Version history\n- Presenter notes\n- Export to multiple formats\n- AI-powered suggestions\n\n## Tips for Best Results\n- Provide clear, concise prompts\n- Specify your target audience\n- Mention any specific requirements\n- Use the preview feature before finalizing\n\n## Getting Help\n- In-app tutorials\n- Video guides\n- Community forum\n- Email support",
+      "lastModified": "2023-11-24"
+    }
+  ],
+  "agent-5": [
+    {
+      "id": "doc-5a",
+      "filename": "react-best-practices.md",
+      "fileType": "md",
+      "size": 1024,
+      "content": "# React Best Practices Guide\n\n## Component Structure\n- Keep components small and focused\n- Use functional components with hooks\n- Implement proper prop typing\n- Follow consistent naming conventions\n\n## State Management\n- Use useState for local state\n- Implement useReducer for complex state\n- Consider Context API for global state\n- Evaluate external libraries when needed\n\n## Performance Optimization\n- Implement React.memo for expensive components\n- Use useMemo and useCallback appropriately\n- Code split with React.lazy\n- Optimize re-renders\n\n## Code Organization\n- Group related components\n- Separate concerns (UI, logic, styles)\n- Create reusable utility functions\n- Implement proper error boundaries\n\n## Testing\n- Write unit tests for components\n- Implement integration tests\n- Use React Testing Library\n- Test user interactions\n\n## Security\n- Sanitize user inputs\n- Implement proper authentication\n- Use HTTPS in production\n- Validate data on both client and server",
+      "lastModified": "2023-11-30"
+    },
+    {
+      "id": "doc-5b",
+      "filename": "nodejs-patterns.js",
+      "fileType": "js",
+      "size": 856,
+      "content": "// Node.js Design Patterns\n\n// 1. Singleton Pattern\nclass DatabaseConnection {\n  constructor() {\n    if (DatabaseConnection.instance) {\n      return DatabaseConnection.instance;\n    }\n    this.connection = this.connect();\n    DatabaseConnection.instance = this;\n  }\n  \n  connect() {\n    // Database connection logic\n    return { connected: true };\n  }\n}\n\n// 2. Factory Pattern\nclass UserFactory {\n  static createUser(type) {\n    switch (type) {\n      case 'admin':\n        return new AdminUser();\n      case 'customer':\n        return new CustomerUser();\n      default:\n        return new RegularUser();\n    }\n  }\n}\n\n// 3. Observer Pattern\nclass EventEmitter {\n  constructor() {\n    this.events = {};\n  }\n  \n  on(event, callback) {\n    if (!this.events[event]) {\n      this.events[event] = [];\n    }\n    this.events[event].push(callback);\n  }\n  \n  emit(event, data) {\n    if (this.events[event]) {\n      this.events[event].forEach(callback => callback(data));\n    }\n  }\n}\n\n// 4. Middleware Pattern\nconst express = require('express');\nconst app = express();\n\nconst authMiddleware = (req, res, next) => {\n  // Authentication logic\n  if (req.headers.authorization) {\n    next();\n  } else {\n    res.status(401).send('Unauthorized');\n  }\n};\n\napp.use(authMiddleware);",
+      "lastModified": "2023-12-01"
+    },
+    {
+      "id": "doc-5c",
+      "filename": "api-design.json",
+      "fileType": "json",
+      "size": 742,
+      "content": "{\n  \"apiDesign\": {\n    \"restfulPrinciples\": {\n      \"useHTTPVerbs\": \"GET, POST, PUT, DELETE\",\n      \"resourceBased\": \"URLs should represent resources\",\n      \"stateless\": \"Each request contains all needed information\",\n      \"cacheable\": \"Responses should indicate cacheability\"\n    },\n    \"statusCodes\": {\n      \"200\": \"OK - Request successful\",\n      \"201\": \"Created - Resource created successfully\",\n      \"400\": \"Bad Request - Invalid input\",\n      \"401\": \"Unauthorized - Authentication required\",\n      \"403\": \"Forbidden - Insufficient permissions\",\n      \"404\": \"Not Found - Resource doesn't exist\",\n      \"500\": \"Internal Server Error\"\n    },\n    \"bestPractices\": {\n      \"versioning\": \"Include API version in URL\",\n      \"pagination\": \"Implement for large datasets\",\n      \"filtering\": \"Allow filtering of results\",\n      \"sorting\": \"Support multiple sort options\",\n      \"rateLimiting\": \"Prevent abuse\"\n    }\n  }\n}",
+      "lastModified": "2023-12-02"
+    },
+    {
+      "id": "doc-5d",
+      "filename": "database-schema.sql",
+      "fileType": "sql",
+      "size": 928,
+      "content": "-- Database Schema for Full-Stack Application\n\n-- Users table\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  username VARCHAR(50) UNIQUE NOT NULL,\n  email VARCHAR(100) UNIQUE NOT NULL,\n  password_hash VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Posts table\nCREATE TABLE posts (\n  id SERIAL PRIMARY KEY,\n  title VARCHAR(255) NOT NULL,\n  content TEXT NOT NULL,\n  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Comments table\nCREATE TABLE comments (\n  id SERIAL PRIMARY KEY,\n  content TEXT NOT NULL,\n  post_id INTEGER REFERENCES posts(id) ON DELETE CASCADE,\n  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- Tags table\nCREATE TABLE tags (\n  id SERIAL PRIMARY KEY,\n  name VARCHAR(50) UNIQUE NOT NULL\n);\n\n-- Post_tags junction table\nCREATE TABLE post_tags (\n  post_id INTEGER REFERENCES posts(id) ON DELETE CASCADE,\n  tag_id INTEGER REFERENCES tags(id) ON DELETE CASCADE,\n  PRIMARY KEY (post_id, tag_id)\n);\n\n-- Indexes for performance\nCREATE INDEX idx_posts_user_id ON posts(user_id);\nCREATE INDEX idx_comments_post_id ON comments(post_id);\nCREATE INDEX idx_comments_user_id ON comments(user_id);",
+      "lastModified": "2023-12-03"
+    },
+    {
+      "id": "doc-5e",
+      "filename": "deployment-guide.pdf",
+      "fileType": "pdf",
+      "size": 1152,
+      "content": "Deployment Guide for Full-Stack Applications\n\n## Preparation\n- Environment configuration\n- Dependency management\n- Security checks\n- Performance testing\n\n## Frontend Deployment\n### Static Hosting Options\n- Vercel\n- Netlify\n- GitHub Pages\n- AWS S3 + CloudFront\n\n### Build Process\n- Optimize assets\n- Minify code\n- Generate source maps\n- Configure caching\n\n## Backend Deployment\n### Cloud Providers\n- AWS (EC2, Lambda)\n- Google Cloud Platform\n- Azure\n- Heroku\n\n### Containerization\n- Docker setup\n- Multi-stage builds\n- Environment variables\n- Health checks\n\n## CI/CD Pipeline\n- Automated testing\n- Staging environment\n- Rollback strategies\n- Monitoring setup\n\n## Security Considerations\n- SSL/TLS configuration\n- Firewall rules\n- Access controls\n- Secret management\n\n## Monitoring and Maintenance\n- Application logs\n- Performance metrics\n- Error tracking\n- Update procedures",
+      "lastModified": "2023-12-04"
+    }
+  ],
+  "agent-6": [
+    {
+      "id": "doc-6a",
+      "filename": "ui-principles.md",
+      "fileType": "md",
+      "size": 896,
+      "content": "# UI/UX Design Principles\n\n## Visual Design\n- Consistency across all elements\n- Hierarchy to guide user attention\n- Balance and alignment\n- Appropriate use of color\n\n## User Experience\n- Intuitive navigation\n- Clear feedback for actions\n- Minimal cognitive load\n- Accessibility considerations\n\n## Interaction Design\n- Responsive to user input\n- Forgiving (undo/redo)\n- Efficient workflows\n- Delightful micro-interactions\n\n## Information Architecture\n- Logical organization\n- Clear labeling\n- Search functionality\n- Progressive disclosure\n\n## Responsive Design\n- Mobile-first approach\n- Flexible layouts\n- Touch-friendly targets\n- Performance optimization\n\n## Design Systems\n- Component library\n- Style guides\n- Design tokens\n- Documentation",
+      "lastModified": "2023-12-10"
+    },
+    {
+      "id": "doc-6b",
+      "filename": "color-theory.json",
+      "fileType": "json",
+      "size": 672,
+      "content": "{\n  \"colorTheory\": {\n    \"primaryColors\": [\"#FF0000\", \"#00FF00\", \"#0000FF\"],\n    \"secondaryColors\": [\"#FFFF00\", \"#FF00FF\", \"#00FFFF\"],\n    \"colorHarmony\": {\n      \"complementary\": \"Colors opposite on the color wheel\",\n      \"analogous\": \"Colors adjacent on the color wheel\",\n      \"triadic\": \"Three colors evenly spaced\",\n      \"splitComplementary\": \"Base color + two adjacent to complement\"\n    },\n    \"colorPsychology\": {\n      \"red\": \"Energy, passion, urgency\",\n      \"blue\": \"Trust, stability, calm\",\n      \"green\": \"Growth, health, nature\",\n      \"yellow\": \"Optimism, warmth, attention\",\n      \"purple\": \"Creativity, luxury, mystery\",\n      \"orange\": \"Enthusiasm, friendliness, confidence\"\n    },\n    \"accessibility\": {\n      \"contrastRatio\": \"Minimum 4.5:1 for normal text\",\n      \"colorBlindness\": \"Test with simulators\",\n      \"tools\": [\"WCAG Contrast Checker\", \"Stark\", \"Colour Contrast Analyser\"]\n    }\n  }\n}",
+      "lastModified": "2023-12-11"
+    },
+    {
+      "id": "doc-6c",
+      "filename": "typography-guide.pdf",
+      "fileType": "pdf",
+      "size": 1024,
+      "content": "Typography Guide for Digital Design\n\n## Font Selection\n- Choose fonts that match brand personality\n- Ensure readability across devices\n- Limit number of typefaces (2-3 maximum)\n- Consider web font loading performance\n\n## Hierarchy\n- Establish clear visual hierarchy\n- Use size, weight, and color variations\n- Maintain consistent scale ratios\n- Implement responsive typography\n\n## Readability\n- Adequate line height (1.4-1.6)\n- Optimal line length (50-75 characters)\n- Sufficient contrast ratios\n- Appropriate font sizes\n\n## Web Typography\n- System fonts as fallbacks\n- Font loading strategies\n- FOUT (Flash of Unstyled Text) prevention\n- Variable fonts for performance\n\n## Accessibility\n- Screen reader compatibility\n- Sufficient color contrast\n- Text resizing support\n- Dyslexia-friendly options\n\n## Best Practices\n- Use appropriate font formats (WOFF2, WOFF)\n- Implement font subsetting\n- Consider performance impact\n- Test across browsers and devices",
+      "lastModified": "2023-12-12"
+    },
+    {
+      "id": "doc-6d",
+      "filename": "layout-patterns.css",
+      "fileType": "css",
+      "size": 768,
+      "content": "/* Modern Layout Patterns */\n\n/* CSS Grid Layouts */\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n  gap: 1.5rem;\n}\n\n.sidebar-layout {\n  display: grid;\n  grid-template-columns: 250px 1fr;\n  grid-template-areas: \"sidebar content\";\n}\n\n.sidebar { grid-area: sidebar; }\n.content { grid-area: content; }\n\n/* Flexbox Patterns */\n.centered-container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}\n\n.equal-height-columns {\n  display: flex;\n  gap: 1rem;\n}\n\n.equal-height-columns > * {\n  flex: 1;\n}\n\n/* Container Queries */\n.card-container {\n  container-type: inline-size;\n}\n\n@container (min-width: 400px) {\n  .card {\n    display: grid;\n    grid-template-columns: 1fr 2fr;\n    gap: 1rem;\n  }\n}\n\n/* Modern Positioning */\n.sticky-header {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n}\n\n.backdrop-blur {\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n}",
+      "lastModified": "2023-12-13"
+    },
+    {
+      "id": "doc-6e",
+      "filename": "design-trends.docx",
+      "fileType": "docx",
+      "size": 892,
+      "content": "Current Design Trends for 2023-2024\n\n## Visual Trends\n- Bold typography with variable fonts\n- Vibrant color gradients\n- 3D elements and neumorphism\n- Abstract and organic shapes\n- Dark mode with color accents\n\n## Interaction Trends\n- Micro-interactions and animations\n- Gesture-based navigation\n- Voice user interfaces\n- Augmented reality elements\n- Haptic feedback\n\n## Layout Trends\n- Asymmetrical layouts\n- Extreme minimalism\n- Maximalism with organized chaos\n- Brutalist elements\n- Immersive full-screen experiences\n\n## Technology Trends\n- AI-generated designs\n- Dynamic personalization\n- Advanced CSS capabilities\n- Web3 and blockchain integration\n- Sustainable and eco-conscious design\n\n## Accessibility Trends\n- Inclusive design as standard\n- Enhanced screen reader support\n- Cognitive accessibility considerations\n- Multi-modal interactions\n- Adaptive interfaces\n\n## Implementation Tips\n- Balance trends with usability\n- Consider brand identity\n- Test with real users\n- Implement progressively\n- Plan for longevity beyond trends",
+      "lastModified": "2023-12-14"
+    }
+  ]
+}
