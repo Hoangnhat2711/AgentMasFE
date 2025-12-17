@@ -3,7 +3,73 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Hệ thống màu sắc đồng nhất */
+  --brand-blue: #3b82f6;
+  --brand-navy: #1e3a5f;
+  --brand-purple: #8b5cf6;
+  --brand-emerald: #10b981;
+  --brand-cyan: #06b6d4;
+  --brand-indigo: #6366f1;
+  --brand-pink: #ec4899;
+  --brand-rose: #f43f5e;
+  --brand-orange: #f97316;
+  --brand-amber: #f59e0b;
+  --brand-yellow: #eab308;
+  --brand-lime: #84cc16;
+  --brand-green: #22c55e;
+  --brand-teal: #14b8a6;
+  --brand-slate: #64748b;
+  --brand-gray: #6b7280;
+  --brand-zinc: #71717a;
+  --brand-neutral: #737373;
+  --brand-stone: #78716c;
+  
+  /* Màu sắc trung tính */
+  --neutral-white: #ffffff;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  
+  /* Màu sắc trạng thái */
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+  --status-info: #3b82f6;
+  
+  /* Hiệu ứng glassmorphism */
+  --glass-light: rgba(255, 255, 255, 0.6);
+  --glass-medium: rgba(255, 255, 255, 0.7);
+  --glass-heavy: rgba(255, 255, 255, 0.8);
+  --glass-overlay: rgba(255, 255, 255, 0.9);
+  
+  /* Bán kính mờ */
+  --blur-sm: blur(4px);
+  --blur-md: blur(8px);
+  --blur-lg: blur(12px);
+  --blur-xl: blur(16px);
+  --blur-2xl: blur(20px);
+  
+  /* Độ chuyển động */
+  --transition-fast: 150ms;
+  --transition-normal: 300ms;
+  --transition-slow: 500ms;
+  
+  /* Độ bóng */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Font chữ */
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -40,5 +106,56 @@ body {
 
   .font-nav {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Glassmorphism utilities */
+  .glass-light {
+    background-color: var(--glass-light);
+    backdrop-filter: var(--blur-md);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  
+  .glass-medium {
+    background-color: var(--glass-medium);
+    backdrop-filter: var(--blur-lg);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+  
+  .glass-heavy {
+    background-color: var(--glass-heavy);
+    backdrop-filter: var(--blur-xl);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+  
+  .glass-overlay {
+    background-color: var(--glass-overlay);
+    backdrop-filter: var(--blur-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+  
+  /* Transition utilities */
+  .transition-fast {
+    transition: all var(--transition-fast) ease;
+  }
+  
+  .transition-normal {
+    transition: all var(--transition-normal) ease;
+  }
+  
+  .transition-slow {
+    transition: all var(--transition-slow) ease;
+  }
+  
+  /* Shadow utilities */
+  .shadow-brand-blue {
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1), 0 4px 6px -2px rgba(59, 130, 246, 0.05);
+  }
+  
+  .shadow-brand-purple {
+    box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.1), 0 4px 6px -2px rgba(139, 92, 246, 0.05);
+  }
+  
+  .shadow-brand-emerald {
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1), 0 4px 6px -2px rgba(16, 185, 129, 0.05);
   }
 }

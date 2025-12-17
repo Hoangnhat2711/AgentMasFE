@@ -1,51 +1,51 @@
 // Hệ thống thiết kế đồng nhất cho AgentMasFE
 
-// Màu sắc chính
+// Màu sắc chính - Sử dụng biến CSS
 export const colors = {
   // Brand colors
   brand: {
-    blue: '#3b82f6',
-    navy: '#1e3a5f',
-    purple: '#8b5cf6',
-    emerald: '#10b981',
-    cyan: '#06b6d4',
-    indigo: '#6366f1',
-    pink: '#ec4899',
-    rose: '#f43f5e',
-    orange: '#f97316',
-    amber: '#f59e0b',
-    yellow: '#eab308',
-    lime: '#84cc16',
-    green: '#22c55e',
-    teal: '#14b8a6',
-    slate: '#64748b',
-    gray: '#6b7280',
-    zinc: '#71717a',
-    neutral: '#737373',
-    stone: '#78716c',
+    blue: 'var(--brand-blue)',
+    navy: 'var(--brand-navy)',
+    purple: 'var(--brand-purple)',
+    emerald: 'var(--brand-emerald)',
+    cyan: 'var(--brand-cyan)',
+    indigo: 'var(--brand-indigo)',
+    pink: 'var(--brand-pink)',
+    rose: 'var(--brand-rose)',
+    orange: 'var(--brand-orange)',
+    amber: 'var(--brand-amber)',
+    yellow: 'var(--brand-yellow)',
+    lime: 'var(--brand-lime)',
+    green: 'var(--brand-green)',
+    teal: 'var(--brand-teal)',
+    slate: 'var(--brand-slate)',
+    gray: 'var(--brand-gray)',
+    zinc: 'var(--brand-zinc)',
+    neutral: 'var(--brand-neutral)',
+    stone: 'var(--brand-stone)',
   },
   
   // Neutral colors
   neutral: {
-    white: '#ffffff',
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',
-    900: '#0f172a',
+    white: 'var(--neutral-white)',
+    50: 'var(--neutral-50)',
+    100: 'var(--neutral-100)',
+    200: 'var(--neutral-200)',
+    300: 'var(--neutral-300)',
+    400: 'var(--neutral-400)',
+    500: 'var(--neutral-500)',
+    600: 'var(--neutral-600)',
+    700: 'var(--neutral-700)',
+    800: 'var(--neutral-800)',
+    900: 'var(--neutral-900)',
   },
   
   // Status colors
   status: {
-    success: '#10b981',
-    warning: '#f59e0b',
-    error: '#ef4444',
-    info: '#3b82f6',
+    success: 'var(--status-success)',
+    warning: 'var(--status-warning)',
+    error: 'var(--status-error)',
+    info: 'var(--status-info)',
   },
 };
 
@@ -130,11 +130,11 @@ export const shadows = {
   },
 };
 
-// Animation durations
+// Animation durations - Sử dụng biến CSS
 export const transitions = {
-  fast: '150ms',
-  normal: '300ms',
-  slow: '500ms',
+  fast: 'var(--transition-fast)',
+  normal: 'var(--transition-normal)',
+  slow: 'var(--transition-slow)',
 };
 
 // Z-index scale
@@ -149,12 +149,12 @@ export const zIndex = {
   toast: 1080,
 };
 
-// Glass effect styles
+// Glass effect styles - Sử dụng biến CSS
 export const glass = {
-  light: 'bg-white/60 backdrop-blur-md border border-white/60',
-  medium: 'bg-white/70 backdrop-blur-lg border border-white/70',
-  heavy: 'bg-white/80 backdrop-blur-xl border border-white/80',
-  overlay: 'bg-white/90 backdrop-blur-2xl border border-white/90',
+  light: 'glass-light',
+  medium: 'glass-medium',
+  heavy: 'glass-heavy',
+  overlay: 'glass-overlay',
 };
 
 // Gradient backgrounds

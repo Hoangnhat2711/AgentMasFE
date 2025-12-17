@@ -208,18 +208,20 @@ function App() {
         <div className="w-full max-w-5xl space-y-12 animate-in fade-in zoom-in duration-300">
           
           <div className="text-center space-y-4">
-             <div className="inline-flex items-center justify-center gap-2 mb-2 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
-                <Sparkles size={14} className="text-brand-blue" />
+             <div className="inline-flex items-center justify-center gap-2 mb-2 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-2.5 rounded-full border border-blue-100 shadow-sm shadow-blue-100/50 transition-all duration-300 hover:shadow-md hover:shadow-blue-200/50">
+                <Sparkles size={16} className="text-brand-blue animate-pulse" />
                 <span className="text-brand-blue text-xs font-bold uppercase tracking-widest">Intelligent Process Automation</span>
              </div>
              
-             <h1 className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-brand-navy flex items-center justify-center gap-3 flex-wrap">
-               Agent Mas
-               <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-gradient-to-r from-brand-blue/10 to-brand-purple/10 border border-brand-blue/20 text-lg md:text-xl font-semibold text-brand-blue">
+             <div className="flex items-center justify-center gap-3 flex-wrap">
+               <h1 className="text-5xl md:text-6xl font-heading font-bold tracking-tight leading-none">
+                 <span className="bg-gradient-to-r from-brand-navy via-blue-700 to-indigo-700 bg-clip-text text-transparent">Agent Mas</span>
+               </h1>
+               <span className="inline-flex items-center px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand-blue/20 via-blue-500/20 to-brand-purple/20 border border-brand-blue/30 text-lg md:text-xl font-semibold text-brand-blue shadow-md shadow-blue-500/10 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20 hover:scale-105">
                  Platform
                </span>
-             </h1>
-             <p className="text-slate-500 text-lg max-w-2xl mx-auto font-sans">
+             </div>
+             <p className="text-slate-500 text-lg max-w-2xl mx-auto font-sans leading-relaxed">
                Harness AI Agents with human oversight to drive operational safety, productivity, and compliance across your organization.
              </p>
           </div>
@@ -227,13 +229,13 @@ function App() {
           {/* Large Input Area */}
           <div className="relative w-full max-w-2xl mx-auto -mb-4">
             <form onSubmit={handleHomeInputSubmit} className="relative flex items-center group">
-              {/* Darker Glow Effect for Depth & Reduced Glare */}
-              <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-r from-slate-400/20 to-gray-400/20 blur-xl transition-opacity duration-500 ${homeInputValue ? 'opacity-100' : 'opacity-50'}`}></div>
+              {/* Enhanced Glow Effect with Gradient */}
+              <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-r from-blue-400/20 via-indigo-400/20 to-purple-400/20 blur-xl transition-all duration-500 ${homeInputValue ? 'opacity-100 scale-105' : 'opacity-50 scale-100'}`}></div>
               
-              <div className="relative w-full bg-white/90 backdrop-blur-xl rounded-xl p-0.5 shadow-2xl shadow-gray-900/5 ring-1 ring-gray-900/5">
+              <div className="relative w-full bg-white/95 backdrop-blur-xl rounded-xl p-0.5 shadow-2xl shadow-gray-900/5 ring-1 ring-gray-900/5 transition-all duration-300 hover:shadow-blue-500/10">
                   <input
                     type="text"
-                  className="w-full rounded-lg bg-transparent py-3 pl-4 pr-12 text-base text-brand-navy placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:text-gray-400"
+                  className="w-full rounded-lg bg-transparent py-3.5 pl-5 pr-12 text-base text-brand-navy placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:text-gray-400 transition-all duration-300"
                   placeholder={selectedAgent ? "Describe your task to Agent Mas..." : "Please select an agent first..."}
                     value={homeInputValue}
                     onChange={(e) => {
@@ -250,7 +252,7 @@ function App() {
                       type="submit"
                       icon={ArrowRight}
                       disabled={!homeInputValue.trim() || !selectedAgent}
-                      className={`rounded-lg p-2 transition-all duration-300 flex items-center justify-center ${homeInputValue.trim() && selectedAgent ? 'bg-brand-blue text-white shadow-lg scale-100' : 'bg-gray-100 text-gray-400 scale-95 cursor-default'}`}
+                      className={`rounded-lg p-2.5 transition-all duration-300 flex items-center justify-center ${homeInputValue.trim() && selectedAgent ? 'bg-gradient-to-r from-brand-blue to-blue-600 text-white shadow-lg shadow-blue-500/25 scale-100 hover:scale-105' : 'bg-gray-100 text-gray-400 scale-95 cursor-default'}`}
                     />
                 </div>
               </div>
@@ -270,9 +272,9 @@ function App() {
           {/* Quick Agent Selection Grid */}
           <div className="pt-0">
             <div className="flex items-center justify-center gap-4 mb-0">
-               <div className="h-[1px] w-12 bg-gray-200"></div>
+               <div className="h-[1px] w-12 bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400">Select an Agent to Begin</h3>
-               <div className="h-[1px] w-12 bg-gray-200"></div>
+               <div className="h-[1px] w-12 bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
             </div>
             
             <div className="flex flex-wrap justify-center gap-3">
@@ -284,13 +286,16 @@ function App() {
                   <button
                     key={agent.id}
                     onClick={() => handleAgentSelect(agent)}
-                    className={`group relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border
+                    className={`group relative px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border transform
                       ${isSelected 
-                        ? 'bg-gradient-to-r from-brand-blue/90 to-blue-600 text-white shadow-md shadow-brand-blue/20 border-brand-blue/50' 
-                        : 'bg-slate-100/70 text-slate-700 border-slate-300/50 hover:bg-slate-200/80 hover:border-slate-400/60 hover:text-slate-800'}
+                        ? 'bg-gradient-to-r from-brand-blue/90 to-blue-600 text-white shadow-lg shadow-brand-blue/25 border-brand-blue/50 scale-105' 
+                        : 'bg-white/70 text-slate-700 border-slate-300/50 hover:bg-white/90 hover:border-slate-400/60 hover:text-slate-800 hover:shadow-md hover:scale-105'}
                     `}
                   >
                     {agent.name}
+                    {isSelected && (
+                      <span className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></span>
+                    )}
                   </button>
                 );
               })}

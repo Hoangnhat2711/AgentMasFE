@@ -143,14 +143,14 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
           <div className="mx-auto w-full max-w-7xl">
 
           {/* Stats Row - Unified Control Panel Style */}
-          <div className="mb-10 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-lg ring-1 ring-white/40 flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-white/20 overflow-hidden">
+          <div className="mb-10 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-lg ring-1 ring-white/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x lg:divide-y-0 lg:divide-x divide-white/20 overflow-hidden">
             <Card 
               title="1,248"
               content="Documents"
               badge=""
               icon={FileText}
               iconColor="text-blue-600"
-              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+              className="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 lg:px-6 lg:py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
             />
             
             <Card 
@@ -159,7 +159,7 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
               badge=""
               icon={Save}
               iconColor="text-purple-600"
-              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+              className="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 lg:px-6 lg:py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
             />
 
             <Card 
@@ -168,7 +168,7 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
               badge=""
               icon={FileCode}
               iconColor="text-indigo-600"
-              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+              className="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 lg:px-6 lg:py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
             />
 
             <Card 
@@ -177,7 +177,7 @@ const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ agent, agents, documents,
               badge=""
               icon={FileImage}
               iconColor="text-rose-600"
-              className="flex-1 flex items-center gap-4 px-6 py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
+              className="flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 lg:px-6 lg:py-4 hover:bg-white/30 transition-all cursor-default group rounded-none border-none shadow-none"
             />
           </div>
 

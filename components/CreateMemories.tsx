@@ -176,49 +176,70 @@ const CreateMemories: React.FC = () => {
               </div>
             ) : (
               <div className="max-w-3xl mx-auto">
-                <Form onSubmit={handleSubmit}>
-                  <div className="space-y-6">
+                <div className="bg-white/70 backdrop-blur-lg rounded-2xl border border-white/60 shadow-xl p-8 ring-1 ring-white/50">
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Memory Title */}
-                    <FormField
-                      label="Tiêu Đề Bộ Nhớ"
-                      type="text"
-                      value={formData.title}
-                      onChange={(value) => setFormData({ ...formData, title: value })}
-                      placeholder="Nhập tiêu đề..."
-                      required
-                    />
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Tiêu Đề Bộ Nhớ
+                        <span className="text-red-500 ml-1">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.title}
+                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                        placeholder="Nhập tiêu đề..."
+                        required
+                        className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white/90 focus:bg-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none"
+                      />
+                    </div>
 
                     {/* Category */}
-                    <FormField
-                      label="Danh Mục"
-                      type="select"
-                      value={formData.category}
-                      onChange={(value) => setFormData({ ...formData, category: value })}
-                      options={categories}
-                    />
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Danh Mục
+                      </label>
+                      <select
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white/90 focus:bg-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none appearance-none cursor-pointer"
+                      >
+                        {categories.map((category) => (
+                          <option key={category} value={category}>
+                            {category}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
                     {/* Memory Content */}
-                    <FormField
-                      label="Nội Dung Bộ Nhớ"
-                      type="textarea"
-                      value={formData.content}
-                      onChange={(value) => setFormData({ ...formData, content: value })}
-                      placeholder="Nhập nội dung bộ nhớ..."
-                      rows={8}
-                      required
-                    />
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-slate-700">
+                        Nội Dung Bộ Nhớ
+                        <span className="text-red-500 ml-1">*</span>
+                      </label>
+                      <textarea
+                        value={formData.content}
+                        onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                        placeholder="Nhập nội dung bộ nhớ..."
+                        rows={8}
+                        required
+                        className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white/90 focus:bg-white focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/20 transition-all text-brand-navy outline-none resize-none"
+                      />
+                    </div>
 
                     {/* Submit Button */}
                     <div className="flex justify-end pt-4">
-                      <Button
+                      <button
                         type="submit"
-                        icon={Plus}
+                        className="flex items-center gap-2 px-6 py-3 bg-slate-600 text-white rounded-lg font-medium hover:bg-slate-500 shadow-sm hover:shadow-md transition-all border border-slate-500/30"
                       >
+                        <Plus size={16} />
                         Tạo Bộ Nhớ
-                      </Button>
+                      </button>
                     </div>
-                  </div>
-                </Form>
+                  </form>
+                </div>
               </div>
             )}
           </div>
